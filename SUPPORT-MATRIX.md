@@ -9,7 +9,7 @@ Generated from the device profiles and the allowlist in `Cyanide/kexploit/termin
 | Status | Device/build pairs | Models |
 | --- | ---: | ---: |
 | Supported | 129 | 36 |
-| Experimental | 47 | 34 |
+| Experimental | 48 | 35 |
 | Beta: file tools | 158 | 34 |
 | Blocked: beta without profile | 226 | 34 |
 | Blocked: no ANE carrier plan | 4 | 4 |
@@ -137,6 +137,7 @@ Supported means the allowlist admits the pair; check the Tested column for on-de
 | iPad Air 5 | iPad13,17 | M1 | Supported | a89069cb (2 models) | yes |
 | iPad Pro 12.9-inch (6th generation) | iPad14,5 | M2 | Experimental | 9bb7bb12 (1 model) | no |
 | iPad Air 5 | iPad13,16 | M1 | Experimental | a89069cb (2 models) | no |
+| iPad Pro 13-inch (M5) | iPad17,3 | M5 | Experimental | 38e6d9fa (1 model) | no |
 
 ### iOS 27.1 (`24A94232`)
 

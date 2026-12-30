@@ -407,6 +407,7 @@ typedef enum {
     KRWDuoRemoteCallTarget24A446iPad14_5,
     KRWDuoRemoteCallTarget24B156iPad16_1,
     KRWDuoRemoteCallTarget24B156iPad17_1,
+    KRWDuoRemoteCallTarget24A446iPad17_3,
     KRWDuoRemoteCallTarget24A446M1,
 } KRWDuoRemoteCallTarget;
 
@@ -717,6 +718,9 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPad17,1") &&
                    KRWDuoOffsetsBuildEquals("24B156")) {
             target = KRWDuoRemoteCallTarget24B156iPad17_1;
+        } else if (KRWDuoSystemValueEquals("hw.machine", "iPad17,3") &&
+                   KRWDuoOffsetsBuildEquals("24A446")) {
+            target = KRWDuoRemoteCallTarget24A446iPad17_3;
         } else if ((KRWDuoSystemValueEquals("hw.machine", "iPad13,16") ||
                     KRWDuoSystemValueEquals("hw.machine", "iPad13,17")) &&
                    KRWDuoOffsetsBuildEquals("24A446")) {
@@ -2995,6 +2999,50 @@ KRWDuoRemoteCallOffsetsForCurrentTarget(void)
             offsets.proc_name = 0x56d;
             offsets.task_exc_guard = 0x614;
             offsets.task_shared_region_slide = 0x640;
+            offsets.thread_task_threads = 0x410;
+            offsets.thread_t_tro = 0x420;
+            offsets.thread_control_port = 0x458;
+            offsets.thread_rop_pid = 0x1d0;
+            offsets.thread_jop_pid = 0x1d8;
+            offsets.thread_mutex_lck_mtx_data = 0x448;
+            offsets.thread_ctid = 0x4f8;
+            offsets.thread_mach_exc_os_reason = 0x3c0;
+            offsets.thread_mach_exc_type = 0x3c4;
+            offsets.thread_mach_exc_code = 0x3c8;
+            offsets.thread_mach_exc_subcode = 0x3d0;
+            offsets.thread_ipc_active = 0x43b;
+            offsets.thread_ast = 0x43c;
+            offsets.thread_size = 0x5e0;
+            offsets.thread_zone_element_size = 0x7e0;
+            if (TerminusResolvedAllproc) offsets.allproc = TerminusResolvedAllproc;
+            if (TerminusResolvedPidHashDescriptor) offsets.pid_hash_descriptor = TerminusResolvedPidHashDescriptor;
+            if (TerminusResolvedPlatformTaskPolicy) offsets.platform_task_policy = TerminusResolvedPlatformTaskPolicy;
+        });
+        if (TerminusResolvedTaskSharedSlideOffset) {
+            offsets.task_shared_region_slide = TerminusResolvedTaskSharedSlideOffset;
+        }
+        if (TerminusResolvedProcTaskOffset) offsets.proc_task = TerminusResolvedProcTaskOffset;
+        if (TerminusResolvedThreadTROOffset) offsets.thread_t_tro = TerminusResolvedThreadTROOffset;
+        if (TerminusResolvedThreadROTaskOffset) offsets.thread_ro_task = TerminusResolvedThreadROTaskOffset;
+        return &offsets;
+    }
+    /* iPad Pro 13-inch (M5), iPad17,3 / 24A446. The 42-bit H16 layout and
+     * redirect carrier plan come from Ping-2o/ios-offsets-db; the kernelcache
+     * uses the same xnu layout as the 24A446 iPhone18,x (H18) rows and the
+     * iPhone17,1 (M5) row, with the globals from the exact iPad17,3 kernel.
+     * The dynamic rc_layout resolver proves the live object fields at runtime.
+     * Not run with Cyanide yet. */
+    if (target == KRWDuoRemoteCallTarget24A446iPad17_3) {
+        static dispatch_once_t once;
+        static KRWDuoRemoteCallOffsets offsets;
+        dispatch_once(&once, ^{
+            offsets = kKRWDuoRemoteCallOffsets24A94425;
+            offsets.allproc = UINT64_C(0xfffffe000b914f00);
+            offsets.pid_hash_descriptor = UINT64_C(0xfffffe000b9cb718);
+            offsets.platform_task_policy = UINT64_C(0xfffffe0007f090a0);
+            offsets.proc_name = 0x56d;
+            offsets.task_exc_guard = 0x614;
+            offsets.task_shared_region_slide = 0x644;
             offsets.thread_task_threads = 0x410;
             offsets.thread_t_tro = 0x420;
             offsets.thread_control_port = 0x458;

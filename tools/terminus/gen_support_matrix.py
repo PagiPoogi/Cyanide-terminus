@@ -63,6 +63,7 @@ MACHINE = {
     "iPad14,5": ("iPad Pro 12.9-inch (6th generation)", "M2"),
     "iPad16,1": ("iPad mini (A17 Pro)", "A17 Pro"),
     "iPad17,1": ("iPad Pro 11-inch (M5)", "M5"),
+    "iPad17,3": ("iPad Pro 13-inch (M5)", "M5"),
 }
 
 
